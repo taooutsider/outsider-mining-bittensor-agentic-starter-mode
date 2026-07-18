@@ -1,4 +1,4 @@
-# Bittensor No-GPU Mining Starter
+# Outsider Mining: Bittensor Agentic Starter Mode
 
 **Version 1.0.1** | Learn, test, and evaluate Bittensor mining paths before risking TAO
 
@@ -18,8 +18,8 @@ its own miner code, validator logic, eligibility rules, runtime, and economics.
 The first run uses no wallet, no API key, no TAO, no GPU, and no network call.
 
 ```bash
-git clone <REPOSITORY_URL>
-cd bittensor-subnet-mining-starter
+git clone https://github.com/taooutsider/outsider-mining-bittensor-agentic-starter-mode.git
+cd outsider-mining-bittensor-agentic-starter-mode
 
 python3 -m venv .venv
 source .venv/bin/activate

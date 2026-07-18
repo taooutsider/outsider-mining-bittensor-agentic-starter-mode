@@ -21,7 +21,7 @@ All notable changes are documented here.
 
 ### Changed
 
-- Repositioned the project as the Bittensor No-GPU Mining Starter.
+- Repositioned the project as Outsider Mining: Bittensor Agentic Starter Mode.
 - Made research and simulation no-wallet by default.
 - Replaced universal Axon, stake, whitelist, uptime, and restart assumptions
   with mechanism-specific gates.
