@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "catalog_version": "1.1.0",
+  "catalog_verified_at_utc": "2026-07-18T02:43:31+00:00",
+  "disclaimer": "Historical candidate paths only. Static repository evidence does not prove current subnet identity, emissions, miner eligibility, rewards, no-GPU compatibility, or profitability.",
+  "candidates": [
+    {
+      "netuid": 71,
+      "historical_name": "LeadPoet",
+      "prior_fit": "API-backed sales-intelligence agent",
+      "requested_url": "https://github.com/leadpoet/leadpoet",
+      "canonical_url": "https://github.com/leadpoet/leadpoet",
+      "default_branch": "main",
+      "commit_sha": "1af30e82a9f507b41ef8d1c09acea60ea318fb20",
+      "audited_at_utc": "2026-07-18T02:43:16+00:00",
+      "archived": false,
+      "redirected": false,
+      "archive_files": 1197,
+      "text_files_analyzed": 1072,
+      "gpu_static_classification": "required_signals_detected",
+      "gpu_signals": [
+        "cuda_runtime"
+      ],
+      "api_provider_signals": [
+        "anthropic",
+        "firecrawl",
+        "google_search",
+        "openai",
+        "openrouter",
+        "scrapingdog",
+        "serper",
+        "wandb"
+      ],
+      "eligibility_signals": [
+        "account_age",
+        "challenge_window",
+        "kyc",
+        "minimum_stake",
+        "registration",
+        "whitelist"
+      ],
+      "no_gpu_claim": "HISTORICAL_PATH_NOT_CURRENTLY_PROVEN",
+      "current_chain_state": "NOT_CHECKED_BY_REPOSITORY_AUDIT",
+      "status": "REVALIDATE_BEFORE_USE"
+    },
+    {
+      "netuid": 74,
+      "historical_name": "Gittensor",
+      "prior_fit": "GitHub contribution and pull-request scoring",
+      "requested_url": "https://github.com/entrius/gittensor",
+      "canonical_url": "https://github.com/entrius/gittensor",
+      "default_branch": "test",
+      "commit_sha": "97299d6c038a78ffeed9b2a80622e5f9604c4189",
+      "audited_at_utc": "2026-07-18T02:43:19+00:00",
+      "archived": false,
+      "redirected": false,
+      "archive_files": 175,
+      "text_files_analyzed": 171,
+      "gpu_static_classification": "possible_gpu_or_ml_stack",
+      "gpu_signals": [],
+      "api_provider_signals": [
+        "wandb"
+      ],
+      "eligibility_signals": [
+        "collateral",
+        "github_contribution",
+        "minimum_stake",
+        "registration",
+        "whitelist"
+      ],
+      "no_gpu_claim": "HISTORICAL_PATH_NOT_CURRENTLY_PROVEN",
+      "current_chain_state": "NOT_CHECKED_BY_REPOSITORY_AUDIT",
+      "status": "REVALIDATE_BEFORE_USE"
+    },
+    {
+      "netuid": 82,
+      "historical_name": "Hermes",
+      "prior_fit": "API and tool-using agent",
+      "requested_url": "https://github.com/SN-Hermes/hermes-subnet",
+      "canonical_url": "https://github.com/SN-Hermes/hermes-subnet",
+      "default_branch": "main",
+      "commit_sha": "264ea68cc81dcbaa0e13244f98ffa67cf021230a",
+      "audited_at_utc": "2026-07-18T02:43:21+00:00",
+      "archived": false,
+      "redirected": false,
+      "archive_files": 79,
+      "text_files_analyzed": 64,
+      "gpu_static_classification": "possible_gpu_or_ml_stack",
+      "gpu_signals": [],
+      "api_provider_signals": [
+        "openai",
+        "openrouter",
+        "the_graph",
+        "wandb"
+      ],
+      "eligibility_signals": [
+        "account_age",
+        "collateral",
+        "minimum_stake",
+        "registration"
+      ],
+      "no_gpu_claim": "HISTORICAL_PATH_NOT_CURRENTLY_PROVEN",
+      "current_chain_state": "NOT_CHECKED_BY_REPOSITORY_AUDIT",
+      "status": "REVALIDATE_BEFORE_USE"
+    },
+    {
+      "netuid": 100,
+      "historical_name": "Agent Challenge",
+      "prior_fit": "Competitive terminal-agent submission",
+      "requested_url": "https://github.com/PlatformNetwork/term-challenge",
+      "canonical_url": "https://github.com/BaseIntelligence/agent-challenge",
+      "default_branch": "main",
+      "commit_sha": "1de3ee7f3e57c8f3aa68be7cdfdfa11270e284f8",
+      "audited_at_utc": "2026-07-18T02:43:28+00:00",
+      "archived": false,
+      "redirected": true,
+      "archive_files": 435,
+      "text_files_analyzed": 428,
+      "gpu_static_classification": "possible_gpu_or_ml_stack",
+      "gpu_signals": [],
+      "api_provider_signals": [
+        "anthropic",
+        "chutes",
+        "hugging_face",
+        "openai",
+        "openrouter"
+      ],
+      "eligibility_signals": [
+        "collateral",
+        "whitelist"
+      ],
+      "no_gpu_claim": "HISTORICAL_PATH_NOT_CURRENTLY_PROVEN",
+      "current_chain_state": "NOT_CHECKED_BY_REPOSITORY_AUDIT",
+      "status": "REVALIDATE_BEFORE_USE"
+    },
+    {
+      "netuid": 107,
+      "historical_name": "Minos",
+      "prior_fit": "CPU and Docker genomic task",
+      "requested_url": "https://github.com/minos-protocol/minos_subnet",
+      "canonical_url": "https://github.com/minos-protocol/minos_subnet",
+      "default_branch": "main",
+      "commit_sha": "a73856621890e67fee11961aa392dcfdfa7fc5e0",
+      "audited_at_utc": "2026-07-18T02:43:31+00:00",
+      "archived": false,
+      "redirected": false,
+      "archive_files": 118,
+      "text_files_analyzed": 116,
+      "gpu_static_classification": "possible_gpu_or_ml_stack",
+      "gpu_signals": [],
+      "api_provider_signals": [
+        "anthropic",
+        "openai",
+        "openrouter"
+      ],
+      "eligibility_signals": [
+        "challenge_window",
+        "registration",
+        "whitelist"
+      ],
+      "no_gpu_claim": "HISTORICAL_PATH_NOT_CURRENTLY_PROVEN",
+      "current_chain_state": "NOT_CHECKED_BY_REPOSITORY_AUDIT",
+      "status": "REVALIDATE_BEFORE_USE"
+    }
+  ]
+}

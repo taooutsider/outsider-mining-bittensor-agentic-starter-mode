@@ -13,6 +13,8 @@ from .assessment import evaluate_profile
 from .demo import run_demo
 from .doctor import run_doctor
 from .report import render_markdown
+from .repo_audit import DEFAULT_LIMITS, audit_github_repository
+from .repo_audit_report import render_repo_audit_markdown
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -54,6 +56,45 @@ def _parser() -> argparse.ArgumentParser:
         help="Render a Markdown decision and PnL report.",
     )
     report.add_argument("profile", type=Path)
+
+    repo_audit = subparsers.add_parser(
+        "repo-audit",
+        help="Statically audit one public GitHub repository without executing it.",
+    )
+    repo_audit.add_argument("repository_url")
+    repo_audit.add_argument(
+        "--netuid",
+        type=int,
+        help="Optional positive subnet netuid for the generated assessment profile.",
+    )
+    repo_audit.add_argument(
+        "--profile-out",
+        type=Path,
+        help="Create a sanitized JSON assessment profile without overwriting files.",
+    )
+    repo_audit.add_argument(
+        "--report-out",
+        type=Path,
+        help="Create a Markdown audit report without overwriting files.",
+    )
+    repo_audit.add_argument(
+        "--max-download-mb",
+        type=int,
+        default=DEFAULT_LIMITS["max_download_bytes"] // (1024 * 1024),
+        help="Archive download limit up to the built-in safety ceiling.",
+    )
+    repo_audit.add_argument(
+        "--max-files",
+        type=int,
+        default=DEFAULT_LIMITS["max_archive_files"],
+        help="Archive file limit up to the built-in safety ceiling.",
+    )
+    repo_audit.add_argument(
+        "--timeout",
+        type=int,
+        default=30,
+        help="Per-request timeout from 1 to 120 seconds.",
+    )
     return parser
 
 
@@ -79,6 +120,32 @@ def _envelope(command: str, data: dict[str, Any], ok: bool = True) -> dict[str, 
         "data": data,
         "errors": [],
     }
+
+
+def _write_new_text(path: Path, content: str) -> None:
+    if not path.parent.exists():
+        raise ValueError(f"Output directory does not exist: {path.parent}")
+    try:
+        with path.open("x", encoding="utf-8") as handle:
+            handle.write(content)
+            handle.write("\n")
+    except FileExistsError as exc:
+        raise ValueError(f"Refusing to overwrite existing file: {path}") from exc
+
+
+def _write_new_json(path: Path, data: dict[str, Any]) -> None:
+    _write_new_text(path, json.dumps(data, indent=2, sort_keys=True))
+
+
+def _validate_new_output_paths(*paths: Path | None) -> None:
+    selected = [path for path in paths if path is not None]
+    if len({str(path.resolve()) for path in selected}) != len(selected):
+        raise ValueError("Output paths must be distinct.")
+    for path in selected:
+        if not path.parent.exists():
+            raise ValueError(f"Output directory does not exist: {path.parent}")
+        if path.exists():
+            raise ValueError(f"Refusing to overwrite existing file: {path}")
 
 
 def _print_human(command: str, data: dict[str, Any]) -> None:
@@ -132,6 +199,30 @@ def main(argv: Sequence[str] | None = None) -> int:
                 print(json.dumps(_envelope(args.command, data), indent=2, sort_keys=True))
             else:
                 print(render_markdown(profile, data))
+            return 0
+        elif args.command == "repo-audit":
+            if args.max_download_mb <= 0:
+                raise ValueError("--max-download-mb must be positive.")
+            _validate_new_output_paths(args.profile_out, args.report_out)
+            limits = {
+                "max_download_bytes": args.max_download_mb * 1024 * 1024,
+                "max_archive_files": args.max_files,
+            }
+            data = audit_github_repository(
+                args.repository_url,
+                netuid=args.netuid,
+                limits=limits,
+                timeout_seconds=args.timeout,
+            )
+            markdown = render_repo_audit_markdown(data)
+            if args.profile_out:
+                _write_new_json(args.profile_out, data["assessment_profile"])
+            if args.report_out:
+                _write_new_text(args.report_out, markdown)
+            if args.json:
+                print(json.dumps(_envelope(args.command, data), indent=2, sort_keys=True))
+            else:
+                print(markdown)
             return 0
         else:
             parser.error("Unknown command.")

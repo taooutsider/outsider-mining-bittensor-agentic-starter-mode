@@ -1,5 +1,22 @@
 # Miner and Validator Repository Audit
 
+## Start With the Bounded CLI
+
+Before cloning or executing an unfamiliar repository, run:
+
+```bash
+bts-miner repo-audit https://github.com/owner/repository \
+  --netuid 1 \
+  --profile-out candidate.profile.json \
+  --report-out candidate.audit.md
+```
+
+The command downloads a public archive into a temporary directory, reads
+selected text files without extraction, never executes target code, and
+produces sanitized JSON and Markdown. It records the canonical repository,
+default branch, commit SHA, and UTC timestamp. See the complete
+[repository-audit CLI guide](15-repository-audit-cli.md).
+
 ## Confirm the Repository
 
 Before cloning, verify the repository from current official subnet channels or
@@ -14,7 +31,7 @@ Record:
 - Verification timestamp.
 - Evidence linking the repository to the current subnet.
 
-## Search the Code
+## Continue With Manual Code Review
 
 ```bash
 git grep -n -i -E \
@@ -22,6 +39,10 @@ git grep -n -i -E \
 ```
 
 Do not stop at the README.
+
+Do not execute the repository merely to inspect it. Clone into an isolated
+research directory only after the static report is understood, and obtain
+explicit approval before installing dependencies or running code.
 
 ## Miner Review
 

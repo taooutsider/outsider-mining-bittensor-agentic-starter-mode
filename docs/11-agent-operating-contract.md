@@ -8,16 +8,24 @@ tool-capable coding agent.
 The agent must:
 
 1. Work in read-only mode until the evidence packet is complete.
-2. Separate verified facts, inference, and unknowns.
-3. Timestamp chain evidence.
-4. Confirm the current official subnet identity and repository.
-5. Read miner and validator code.
-6. Identify every eligibility, hardware, API, uptime, and capital gate.
-7. Prefer a free test before registration.
-8. Measure recurring cost and P10/P50/P90 return.
-9. Never request or expose a seed phrase.
-10. Stop before registration, paid spend, deployment, publication, or wallet
+2. Discover or refresh public repository metadata when needed.
+3. Run `bts-miner repo-audit <PUBLIC_GITHUB_URL>` before executing code from an
+   unfamiliar repository.
+4. Separate verified facts, inference, and unknowns.
+5. Timestamp chain evidence.
+6. Confirm the current official subnet identity and repository.
+7. Read miner and validator code.
+8. Identify every eligibility, hardware, API, uptime, and capital gate.
+9. Prefer a free test before registration.
+10. Measure recurring cost and P10/P50/P90 return.
+11. Never request or expose a seed phrase.
+12. Stop before code execution, dependency installation, external GitHub
+    writes, credential use, registration, paid spend, deployment, publication, or wallet
     action.
+
+Public metadata refreshes, bounded static repository audits, and read-only chain
+evidence collection may run automatically. The agent must present the evidence
+and request approval before crossing any execution or external-write boundary.
 
 ## Ready-to-Use Prompt
 
@@ -74,5 +82,7 @@ Without explicit current approval, the agent must not:
 - Register a hotkey.
 - Transfer, stake, swap, or spend TAO.
 - Purchase API or cloud capacity.
+- Execute downloaded subnet code or install its dependencies.
+- Use a GitHub token or create a fork, issue, or pull request.
 - Deploy a public miner.
 - Publish a repository, pull request, issue, or access request.

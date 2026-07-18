@@ -11,11 +11,12 @@ Every agent must:
 1. Run `bts-miner doctor`.
 2. Run `bts-miner demo`.
 3. Confirm the current subnet identity and official repository.
-4. Inspect miner and validator/scoring code.
-5. Create a sanitized JSON evidence profile.
-6. Run `bts-miner assess`.
-7. Run `bts-miner report`.
-8. Stop at `GO-REGISTER` for explicit human approval.
+4. Run `bts-miner --json repo-audit <PUBLIC_GITHUB_URL> --netuid <NETUID>`.
+5. Inspect miner and validator/scoring code.
+6. Create a sanitized JSON evidence profile.
+7. Run `bts-miner assess`.
+8. Run `bts-miner report`.
+9. Stop at `GO-REGISTER` for explicit human approval.
 
 ## Shared Boundaries
 
@@ -23,6 +24,9 @@ Every agent must:
 - No wallet-file reads.
 - No registration, transfer, stake, swap, or API purchase.
 - No public deployment, pull request, issue, or access request without approval.
+- Public metadata refresh and bounded static repository analysis may run
+  automatically; code execution, dependency installation, credentials, and
+  GitHub writes require approval.
 - No claim that a running process is earning.
 - No stale chain data presented as current.
 

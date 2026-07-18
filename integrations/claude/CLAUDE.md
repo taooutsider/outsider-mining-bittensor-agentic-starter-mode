@@ -14,9 +14,12 @@ bts-miner demo
 ```text
 Investigate one Bittensor subnet without using a wallet. Verify fresh chain
 state and the current official repository. Read the miner entrypoint and
-validator scoring implementation. Separate facts, inferences, and unknowns.
-Create a sanitized JSON evidence profile, then run bts-miner assess and report.
-Do not spend, register, deploy, publish, or request seed material.
+validator scoring implementation. First run bts-miner repo-audit against the
+public repository. Separate facts, inferences, and unknowns. Create a sanitized
+JSON evidence profile, then run bts-miner assess and report. Public metadata
+refresh and bounded static audit are allowed. Do not execute code, install
+dependencies, use credentials, write to GitHub, spend, register, deploy,
+publish, or request seed material without approval.
 ```
 
 ## Required Output

@@ -2,7 +2,30 @@
 
 All notable changes are documented here.
 
-## [1.0.1] - Unreleased
+## [1.1.0] - 2026-07-18
+
+### Added
+
+- Bounded `bts-miner repo-audit` command for public GitHub repositories.
+- Static detection of miner and validator candidates, scoring, GPU, API, port,
+  uptime, eligibility, dependency, Docker, and install-script signals.
+- Sanitized JSON assessment-profile and Markdown report outputs.
+- Hard archive, file-count, uncompressed-size, analysis-count, and per-file
+  safety ceilings.
+- Five timestamped no-GPU-path case studies that must be revalidated before
+  use.
+
+### Changed
+
+- Agent contracts now permit bounded public metadata refreshes and static
+  repository audits without approval.
+- Agents must still stop for approval before executing code, installing
+  dependencies, writing to GitHub, using credentials, deploying, registering,
+  or spending.
+- Repository audits feed a conservative `RESEARCH` profile into the existing
+  assessment engine.
+
+## [1.0.1] - 2026-07-18
 
 ### Added
 

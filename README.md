@@ -1,14 +1,17 @@
 # Outsider Mining: Bittensor Agentic Starter Mode
 
-**Version 1.0.1** | Learn, test, and evaluate Bittensor mining paths before risking TAO
+**Version 1.1.0** | Learn, test, and evaluate Bittensor mining paths before risking TAO
 
 This is a free, community-oriented starter for people who want to explore
 Bittensor subnet mining with a laptop, command-line tools, or AI coding agents
 instead of a dedicated GPU.
 
-It gives you a reproducible process and an offline CLI. It does **not** provide
-a universal miner, a private strategy, or a profit guarantee. Every subnet has
-its own miner code, validator logic, eligibility rules, runtime, and economics.
+It gives you a reproducible process and a safety-bounded CLI. The local
+environment, demo, assessment, and report commands are offline. The optional
+repository audit makes read-only requests to public GitHub repositories. The
+starter does **not** provide a universal miner, a private strategy, or a profit
+guarantee. Every subnet has its own miner code, validator logic, eligibility
+rules, runtime, and economics.
 
 > **Core rule:** no evidence, no registration. A running process is not proof
 > of mining, and subnet emission is not proof that a new miner will be paid.
@@ -80,8 +83,10 @@ intermediate states, not success.
 
 ## CLI
 
-The CLI is offline and read-only. It intentionally has no `register`, `stake`,
-`transfer`, or wallet-import command.
+The CLI is read-only. `doctor`, `demo`, `assess`, and `report` are offline.
+`repo-audit` makes bounded public GitHub requests but never executes downloaded
+code. The CLI intentionally has no `register`, `stake`, `transfer`, or
+wallet-import command.
 
 ### `doctor`
 
@@ -109,6 +114,34 @@ bts-miner demo --variant invalid
 
 The invalid variant demonstrates how a validator rejects an incorrect
 response.
+
+### `repo-audit`
+
+Downloads one public GitHub repository archive into a temporary directory and
+performs bounded static analysis without extracting or executing subnet code:
+
+```bash
+bts-miner repo-audit https://github.com/entrius/gittensor \
+  --netuid 74 \
+  --profile-out sn74.profile.json \
+  --report-out sn74.audit.md
+
+bts-miner assess sn74.profile.json
+```
+
+No GitHub token is required for public repositories. Unauthenticated GitHub API
+rate limits still apply. The audit records the canonical URL, default branch,
+commit SHA, and timestamp; identifies likely miner, validator, scoring, API,
+GPU, port, uptime, eligibility, Docker, dependency, and install-script signals;
+and creates sanitized JSON and Markdown outputs.
+
+The generated assessment is intentionally conservative. Static pattern matches
+do not prove that a repository is official, that a no-GPU path works, that
+registration is open, or that mining is profitable. The expected initial state
+is `RESEARCH`.
+
+See the [repository-audit CLI guide](docs/15-repository-audit-cli.md) and the
+[historical case-study catalog](catalog/README.md).
 
 ### `assess`
 
@@ -199,9 +232,10 @@ profile.
 1. [Install and run the local demo](docs/10-local-demo.md).
 2. [Understand no-GPU mining paths](docs/09-no-gpu-mining-paths.md).
 3. [Build a candidate evidence packet](docs/03-subnet-selection.md).
-4. [Audit the miner and validator repository](docs/12-repository-audit.md).
-5. [Model costs and PnL](docs/07-cost-and-pnl.md).
-6. [Use the mainnet readiness checklist](docs/13-mainnet-checklist.md).
+4. [Run the bounded repository-audit CLI](docs/15-repository-audit-cli.md).
+5. [Audit the miner and validator repository](docs/12-repository-audit.md).
+6. [Model costs and PnL](docs/07-cost-and-pnl.md).
+7. [Use the mainnet readiness checklist](docs/13-mainnet-checklist.md).
 
 Complete documentation:
 
@@ -222,6 +256,8 @@ Complete documentation:
 | [Repository audit](docs/12-repository-audit.md) | Miner/validator code review |
 | [Mainnet checklist](docs/13-mainnet-checklist.md) | Final go/no-go |
 | [Optional services](docs/14-optional-services.md) | API and infrastructure categories |
+| [Repository-audit CLI](docs/15-repository-audit-cli.md) | Safe public GitHub static analysis |
+| [Case-study catalog](catalog/README.md) | Five timestamped paths to revalidate |
 
 ## Agent Compatibility
 
@@ -244,6 +280,7 @@ endorsement.
 ```bash
 make doctor
 make demo
+make repo-audit REPO=https://github.com/entrius/gittensor NETUID=74
 make assess
 make report
 make audit
@@ -265,6 +302,7 @@ make audit
 |-- tests/                          Unit and behavior tests
 |-- labs/local-agent-task/          No-wallet local lab
 |-- examples/                       Sanitized JSON evidence profiles
+|-- catalog/                        Timestamped case studies to revalidate
 |-- docs/                           Beginner and operational guides
 |-- integrations/                   Agent operating contracts
 |-- scripts/                        Read-only checks
@@ -281,6 +319,9 @@ make audit
 - [Wallets, coldkeys, and hotkeys](https://docs.learnbittensor.org/keys/wallets)
 - [Coldkey and hotkey workstation security](https://docs.learnbittensor.org/keys/coldkey-hotkey-security)
 - [Mining and validating on localnet](https://docs.learnbittensor.org/local-build/mine-validate)
+- [GitHub: get a repository](https://docs.github.com/en/rest/repos/repos#get-a-repository)
+- [GitHub: download a repository archive](https://docs.github.com/en/rest/repos/contents#download-a-repository-archive-tar)
+- [GitHub REST API rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
 
 Always verify the installed BTCLI help and current official subnet repository
 before using a command.
@@ -312,6 +353,10 @@ See [SECURITY.md](SECURITY.md) before opening an issue.
 - Registration burn is a sunk cost.
 - UIDs can be recycled or deregistered.
 - Historical top-miner rewards are not a realistic new-miner forecast.
+- Repository-audit signals are heuristics, not a security certification or
+  manual code review.
+- A public GitHub URL is not treated as the current official subnet repository
+  until current subnet evidence links the two.
 
 This repository is educational and operational material, not financial advice.
 

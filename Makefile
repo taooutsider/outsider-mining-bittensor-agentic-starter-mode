@@ -1,10 +1,11 @@
-.PHONY: help install doctor demo assess report test lint audit snapshot
+.PHONY: help install doctor demo repo-audit assess report test lint audit snapshot
 
 help:
 	@echo "Targets:"
 	@echo "  make install     Install the local bts-miner command"
 	@echo "  make doctor      Check the no-wallet local environment"
 	@echo "  make demo        Run the deterministic no-GPU demo"
+	@echo "  make repo-audit REPO=https://github.com/owner/repo [NETUID=1]"
 	@echo "  make assess      Assess the sanitized example profile"
 	@echo "  make report      Render the example decision report"
 	@echo "  make test        Run the standard-library test suite"
@@ -20,6 +21,10 @@ doctor:
 
 demo:
 	PYTHONPATH=src python3 -m bittensor_mining_starter demo
+
+repo-audit:
+	@test -n "$(REPO)" || (echo 'REPO is required, for example: make repo-audit REPO=https://github.com/owner/repo NETUID=1' && exit 2)
+	PYTHONPATH=src python3 -m bittensor_mining_starter repo-audit "$(REPO)" $(if $(NETUID),--netuid "$(NETUID)",)
 
 assess:
 	PYTHONPATH=src python3 -m bittensor_mining_starter assess examples/profile.no-gpu-task.example.json

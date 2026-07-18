@@ -5,10 +5,15 @@ alwaysApply: true
 
 - Run `bts-miner doctor` and `bts-miner demo` before candidate work.
 - Use current chain evidence and current official miner/validator code.
+- Run `bts-miner --json repo-audit <PUBLIC_GITHUB_URL> --netuid <NETUID>`
+  before executing unfamiliar subnet code.
 - Keep candidate evidence in sanitized JSON.
 - Never inspect wallet files or request seed phrases.
 - Never execute registration, transfer, stake, swap, deploy, paid API use, or
   publication without explicit human approval.
+- Public metadata refreshes and bounded static audits need no approval. Stop
+  before code execution, dependency installation, credential use, or GitHub
+  writes.
 - Treat `GO-REGISTER` as an approval request only.
 - Keep public files in English and examples fictional.
 - Preserve the stable JSON envelope and run `make audit` after edits.

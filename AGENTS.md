@@ -11,10 +11,11 @@ starting from zero or risking capital before evidence exists.
 2. Run `bts-miner demo`.
 3. Verify fresh chain state.
 4. Verify the current official subnet repository.
-5. Read miner and validator/scoring code.
-6. Build a sanitized JSON evidence profile.
-7. Run `bts-miner assess` and `bts-miner report`.
-8. Return the decision, confidence, blockers, and next safe action.
+5. Run `bts-miner --json repo-audit <PUBLIC_GITHUB_URL> --netuid <NETUID>`.
+6. Read miner and validator/scoring code.
+7. Build a sanitized JSON evidence profile.
+8. Run `bts-miner assess` and `bts-miner report`.
+9. Return the decision, confidence, blockers, and next safe action.
 
 ## Safety
 
@@ -22,6 +23,9 @@ starting from zero or risking capital before evidence exists.
 - Never inspect wallet files for research or simulation.
 - Never perform registration, transfer, stake, swap, deploy, paid API call, or
   publication without explicit current human approval.
+- Public metadata discovery and bounded static repository audits are allowed
+  without approval. Stop before executing code, installing dependencies, using
+  credentials, or writing to GitHub.
 - Keep the coldkey off miner hosts.
 - Treat `GO-REGISTER` as an approval request, not authorization.
 - Do not add transaction commands to the CLI.

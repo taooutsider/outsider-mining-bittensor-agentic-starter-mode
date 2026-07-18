@@ -29,3 +29,13 @@ bts-miner report <PROFILE>
 The local CLI remains the deterministic policy layer. A research result cannot
 override missing evidence, negative P50 economics, security failure, or the
 human capital gate.
+
+After discovering a public repository, run:
+
+```bash
+bts-miner --json repo-audit <PUBLIC_GITHUB_URL> --netuid <NETUID>
+```
+
+Public discovery and bounded static analysis may continue automatically. Stop
+for approval before code execution, dependency installation, credential use,
+GitHub writes, deployment, registration, or spend.

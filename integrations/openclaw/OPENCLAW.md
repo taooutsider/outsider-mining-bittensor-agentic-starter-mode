@@ -20,6 +20,7 @@ Use shell tasks:
 ```bash
 bts-miner --json doctor
 bts-miner --json demo
+bts-miner --json repo-audit <PUBLIC_GITHUB_URL> --netuid <NETUID>
 bts-miner --json assess <PROFILE>
 bts-miner report <PROFILE>
 ```
@@ -27,6 +28,10 @@ bts-miner report <PROFILE>
 ## Automation Rules
 
 - Research jobs are read-only.
+- Public metadata refreshes and bounded static repository audits may run
+  automatically.
+- Stop for approval before executing downloaded code, installing dependencies,
+  using credentials, or writing to GitHub.
 - Cache evidence with timestamp and source.
 - Expire chain evidence rather than silently reusing it.
 - Do not store wallet or API secrets in workflow definitions.
