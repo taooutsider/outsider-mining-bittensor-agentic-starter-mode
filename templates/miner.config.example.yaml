@@ -1,0 +1,27 @@
+project:
+  name: subnet-mining-starter
+  environment: research
+
+chain:
+  network: finney
+  netuid: null
+
+runtime:
+  # Add only requirements proven by the official miner/validator audit.
+  dedicated_gpu_required: null
+  public_endpoint_required: null
+  continuous_uptime_required: null
+  paid_api_required: null
+  axon_port: null
+
+wallet:
+  # Live-only names. Never store a mnemonic or raw key here.
+  path: null
+  name: null
+  hotkey: null
+
+limits:
+  max_registration_burn_tao: 0
+  max_daily_api_cost_usd: 0
+  max_daily_infra_cost_usd: 0
+  max_break_even_days: 30

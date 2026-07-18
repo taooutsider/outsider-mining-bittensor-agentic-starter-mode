@@ -1,0 +1,52 @@
+name: Subnet assessment evidence
+description: Propose a public, source-backed no-GPU subnet case study
+title: "[Subnet evidence]: "
+labels:
+  - subnet-evidence
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is for public evidence only. Do not submit wallet addresses, credentials, private endpoints, or private strategy.
+  - type: input
+    id: subnet
+    attributes:
+      label: Subnet name and netuid
+    validations:
+      required: true
+  - type: input
+    id: verified
+    attributes:
+      label: Evidence timestamp or block
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Current official repository
+    validations:
+      required: true
+  - type: textarea
+    id: mechanism
+    attributes:
+      label: Work-to-score-to-reward path
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Eligibility, hardware, API, uptime, and capital requirements
+    validations:
+      required: true
+  - type: textarea
+    id: simulation
+    attributes:
+      label: Free-test evidence and limitations
+    validations:
+      required: true
+  - type: textarea
+    id: economics
+    attributes:
+      label: Sanitized P10/P50/P90 economics
+    validations:
+      required: true

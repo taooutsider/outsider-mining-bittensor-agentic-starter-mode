@@ -1,0 +1,43 @@
+name: Bug report
+description: Report reproducible CLI or documentation behavior
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never include seed phrases, private keys, wallet addresses, API keys, or private endpoints.
+  - type: input
+    id: version
+    attributes:
+      label: Starter version
+      placeholder: "1.0.1"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system and Python version
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Sanitized command
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Sanitized output
+      description: Remove credentials, wallet data, personal paths, and addresses.
+      render: text

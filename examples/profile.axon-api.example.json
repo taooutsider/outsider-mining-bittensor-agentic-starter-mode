@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "candidate": {
+    "netuid": 12346,
+    "name": "Fictional Axon API Subnet",
+    "official_repository": "https://example.com/fictional-axon-subnet",
+    "evidence_fresh": true,
+    "example_only": true
+  },
+  "chain": {
+    "emission_active": true,
+    "miner_allocation_active": true,
+    "active_validators": 4,
+    "active_miners": 18,
+    "positive_incentive_miners": 7,
+    "registration_open": true,
+    "registration_burn_tao": 0.02
+  },
+  "mechanism": {
+    "validator_code_reviewed": true,
+    "scoring_path_verified": true,
+    "dedicated_gpu_required": false,
+    "public_endpoint_required": true,
+    "continuous_uptime_required": true,
+    "paid_api_required": true,
+    "temporary_blockers": [],
+    "structural_blockers": []
+  },
+  "simulation": {
+    "available": true,
+    "passed": false,
+    "method": "recorded request replay"
+  },
+  "economics": {
+    "tao_price_usd": 250,
+    "daily_reward_tao": {
+      "p10": 0.001,
+      "p50": 0.015,
+      "p90": 0.04
+    },
+    "daily_api_cost_usd": 4,
+    "daily_infra_cost_usd": 2,
+    "daily_compute_cost_usd": 0,
+    "amortization_days": 30
+  },
+  "operator": {
+    "dedicated_gpu_available": false,
+    "public_endpoint_available": false,
+    "continuous_uptime_available": false,
+    "max_daily_api_cost_usd": 1,
+    "max_daily_infra_cost_usd": 1,
+    "max_registration_burn_tao": 0.05,
+    "max_break_even_days": 30
+  },
+  "security": {
+    "coldkey_on_miner_host": false,
+    "human_approval_required": true,
+    "secrets_in_profile": false
+  },
+  "scores": {
+    "reward_potential": 6,
+    "recurring_cost": 8,
+    "setup_effort": 7,
+    "operational_risk": 7,
+    "infrastructure_fit": 2
+  }
+}

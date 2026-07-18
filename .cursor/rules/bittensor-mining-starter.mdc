@@ -1,0 +1,14 @@
+---
+description: Safe no-GPU Bittensor mining research and starter development
+alwaysApply: true
+---
+
+- Run `bts-miner doctor` and `bts-miner demo` before candidate work.
+- Use current chain evidence and current official miner/validator code.
+- Keep candidate evidence in sanitized JSON.
+- Never inspect wallet files or request seed phrases.
+- Never execute registration, transfer, stake, swap, deploy, paid API use, or
+  publication without explicit human approval.
+- Treat `GO-REGISTER` as an approval request only.
+- Keep public files in English and examples fictional.
+- Preserve the stable JSON envelope and run `make audit` after edits.

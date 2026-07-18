@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.coverage
+htmlcov/
+
+# Env and secrets
+.env
+.env.*
+!templates/.env.example
+*.pem
+*.key
+*.seed
+*.mnemonic
+
+# Runtime
+logs/
+runtime/
+*.log
+*.pid
+
+# Editor/OS
+.DS_Store
+.vscode/
+.idea/
+
+# Local outputs
+reports/
+outputs/
